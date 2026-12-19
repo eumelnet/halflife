@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Half-Life · CD Edition</title>
+<style>
+*{box-sizing:border-box}body{background:#111417;color:#ddd;font:16px/1.5 system-ui;margin:0;min-height:100vh;display:grid;place-items:center}main{width:min(96vw,1280px,145vh)}header{display:flex;align-items:center;justify-content:space-between}h1{letter-spacing:.25em;color:#fa9a38;font:600 26px monospace;letter-spacing:.2em}section{position:relative;background:#060707;outline:1px solid #454a4d;aspect-ratio:16/9;display:grid;place-items:center}canvas{width:100%;height:100%;display:block;outline:none}form{position:absolute;display:grid;gap:14px;width:min(90%,380px);background:#202529;padding:24px;border-top:3px solid #fa9a38}button,select,input{font:inherit;max-width:100%;min-width:0}button,select{color:inherit;background:#30373a;border:1px solid #697277;padding:8px 16px;cursor:pointer}form button{background:#ed892f;color:black;font-weight:bold}button:disabled{opacity:.5}small,p,output{color:#bec6c8;font-size:14px}output{overflow-wrap:anywhere}[hidden]{display:none}
+</style>
+<main>
+<header><h1>HALF-LIFE</h1><button id="full" disabled>Vollbild</button></header>
+<section>
+<canvas id="canvas" width="960" height="540" tabindex="0" oncontextmenu="return false"></canvas>
+<form>
+<strong>BLACK MESA · CD Edition</strong>
+<select id="map" aria-label="Spielstart">
+<option value="c0a0">Kampagne · Bahnfahrt</option>
+<option value="c1a0">Anomale Materialien · nach der Fahrt</option>
+<option value="t0a0">Training · Hazard Course</option>
+</select>
+<label hidden id="upload">Eigene valve.zip auswählen<input type="file" accept=".zip"></label>
+<button id="play" disabled>Spiel starten</button>
+<output>Engine wird geladen …</output>
+</form>
+</section>
+<p>WASD: bewegen · Maus: umsehen und feuern · E: benutzen · Leertaste: springen · Strg: ducken · R: nachladen · F: Taschenlampe · Esc: Maus freigeben</p>
+</main>
+<script src="browserfs.min.js"></script>
+<script type="module" src="game.js"></script>
+</html>
